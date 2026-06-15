@@ -1,4 +1,4 @@
-# Voice Recognition System - AI Internship Portfolio Website
+# Voice Recognition System -  Website
 
 [![Web Speech API](https://img.shields.io/badge/Web_Speech_API-Enabled-blue.svg)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API)
 [![Python Backend](https://img.shields.io/badge/Python-3.8+-yellow.svg)](https://www.python.org/)
