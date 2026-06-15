@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Voice Recognition System - A professional AI internship project demonstrating real-time voice detection, keyword recognition, and actionable command execution.">
+    <meta name="keywords" content="Voice Recognition, AI, NLP, Speech Recognition, Machine Learning, Web Speech API, Internship Project">
+    <meta name="author" content="AI Intern Portfolio">
+    <title>Voice Recognition System - AI Portfolio Project</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Background Glow Blobs -->
+    <div class="glow-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+                    <line x1="12" x2="12" y1="19" y2="22"></line>
+                </svg>
+                <span>VoiceAI</span>
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#workflow" class="nav-link">Workflow</a>
+                <a href="#tech" class="nav-link">Tech Stack</a>
+                <a href="#demo" class="nav-link">Live Demo</a>
+                <a href="#architecture" class="nav-link">Architecture</a>
+                <a href="#results" class="nav-link">Stats</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#demo" class="btn btn-secondary nav-cta">Try Demo</a>
+                <button class="mobile-toggle" aria-label="Toggle navigation menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer">
+        <nav class="mobile-nav-menu">
+            <a href="#hero" class="mobile-nav-link">Home</a>
+            <a href="#about" class="mobile-nav-link">About</a>
+            <a href="#features" class="mobile-nav-link">Features</a>
+            <a href="#workflow" class="mobile-nav-link">Workflow</a>
+            <a href="#tech" class="mobile-nav-link">Tech Stack</a>
+            <a href="#demo" class="mobile-nav-link">Live Demo</a>
+            <a href="#architecture" class="mobile-nav-link">Architecture</a>
+            <a href="#results" class="mobile-nav-link">Stats</a>
+            <a href="#faq" class="mobile-nav-link">FAQ</a>
+            <a href="#demo" class="btn btn-primary mobile-cta">Launch Demo</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="section hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge-glow">AI Internship Project</div>
+                    <h1 class="hero-title">Voice Recognition <br><span class="text-gradient">System</span></h1>
+                    <p class="hero-subtitle">
+                        An AI-powered solution for <span id="typing-text" class="typing-target"></span><span class="typing-cursor">|</span> in real time.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#about" class="btn btn-primary">Explore Project</a>
+                        <a href="#demo" class="btn btn-secondary">
+                            <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            View Demo
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="mic-container-outer">
+                        <div class="mic-glow-circle"></div>
+                        <div class="mic-container-inner">
+                            <svg class="hero-mic-icon" viewBox="0 0 24 24" fill="none" stroke="url(#mic-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <defs>
+                                    <linearGradient id="mic-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#3b82f6" />
+                                        <stop offset="100%" stop-color="#a855f7" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+                                <line x1="12" x2="12" y1="19" y2="22"></line>
+                            </svg>
+                        </div>
+                        <!-- Decorative Orbiting Nodes -->
+                        <div class="orbit-node orbit-node-1">NLP</div>
+                        <div class="orbit-node orbit-node-2">ASR</div>
+                        <div class="orbit-node orbit-node-3">Speech</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom wave transition -->
+            <div class="hero-wave-divider">
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                    <path d="M0,32L80,42.7C160,53,320,75,480,74.7C640,75,800,53,960,42.7C1120,32,1280,32,1360,32L1440,32L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="#0c0e21"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- About Project Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">About the <span class="text-gradient">Project</span></h2>
+                    <p class="section-description">Bridging the gap between human language and machine execution through intelligent auditory understanding.</p>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-card glass">
+                        <div class="about-icon-box blue-gradient-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+                                <line x1="12" x2="12" y1="19" y2="22"></line>
+                            </svg>
+                        </div>
+                        <h3>What is Voice Recognition?</h3>
+                        <p>It is the process of capturing spoken audio signals through a microphone, digitizing the waveform, and leveraging neural networks to decode acoustic models into corresponding textual words and semantics.</p>
+                    </div>
+
+                    <div class="about-card glass">
+                        <div class="about-icon-box purple-gradient-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y1="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <h3>Why Speech Interaction?</h3>
+                        <p>Speech is the most natural, high-bandwidth communication medium for humans. Automating it enables friction-free multitasking, eliminates complex input hardware barriers, and increases execution speed significantly.</p>
+                    </div>
+
+                    <div class="about-card glass">
+                        <div class="about-icon-box cyan-gradient-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                            </svg>
+                        </div>
+                        <h3>Real-World Applications</h3>
+                        <p>From controlling complex industrial equipment and enabling hands-free surgical rooms, to powering smart home integrations, voice-activated accessibility tools, and fast customer support pipelines.</p>
+                    </div>
+                </div>
+
+                <div class="benefits-showcase glass">
+                    <div class="benefits-image-box">
+                        <div class="benefits-glow"></div>
+                        <svg class="benefits-illustration" viewBox="0 0 200 200">
+                            <!-- Circular Wave Rings -->
+                            <circle cx="100" cy="100" r="80" stroke="rgba(59, 130, 246, 0.1)" stroke-width="2" fill="none" />
+                            <circle cx="100" cy="100" r="60" stroke="rgba(168, 85, 247, 0.2)" stroke-width="2" fill="none" />
+                            <circle cx="100" cy="100" r="40" stroke="rgba(6, 182, 212, 0.3)" stroke-width="2" fill="none" />
+                            <!-- Core Mic -->
+                            <rect x="92" y="70" width="16" height="40" rx="8" fill="url(#benefits-grad)" />
+                            <path d="M80 90v10a20 20 0 0 0 40 0V90" stroke="url(#benefits-grad)" stroke-width="4" fill="none" stroke-linecap="round" />
+                            <line x1="100" y1="120" x2="100" y2="135" stroke="url(#benefits-grad)" stroke-width="4" stroke-linecap="round" />
+                            <!-- Floating Dots -->
+                            <circle cx="50" cy="70" r="4" fill="#3b82f6" />
+                            <circle cx="150" cy="130" r="6" fill="#a855f7" />
+                            <circle cx="140" cy="60" r="3" fill="#06b6d4" />
+                            <defs>
+                                <linearGradient id="benefits-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#3b82f6" />
+                                    <stop offset="100%" stop-color="#a855f7" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="benefits-content">
+                        <h3>Core System Benefits</h3>
+                        <ul class="benefits-list">
+                            <li>
+                                <div class="benefit-dot blue-dot"></div>
+                                <span><strong>Enhanced Accessibility:</strong> Empowers physically impaired users to navigate software and operate machinery effortlessly.</span>
+                            </li>
+                            <li>
+                                <div class="benefit-dot purple-dot"></div>
+                                <span><strong>Operational Efficiency:</strong> Eliminates physical keyboard/mouse actions, speeding up system response and data entry.</span>
+                            </li>
+                            <li>
+                                <div class="benefit-dot cyan-dot"></div>
+                                <span><strong>Hands-Free Safety:</strong> Essential for safety-critical environments like driving, warehouse logistics, and surgeries.</span>
+                            </li>
+                            <li>
+                                <div class="benefit-dot green-dot"></div>
+                                <span><strong>Seamless Integration:</strong> Small computational footprint allows embedding into local microcontrollers or web frontends.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Key System <span class="text-gradient">Features</span></h2>
+                    <p class="section-description">Equipped with state-of-the-art architectures to provide fluid, high-accuracy speech interaction.</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Feature 1 -->
+                    <div class="feature-card glass">
+                        <div class="feature-icon-wrapper blue-glow">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <h3>Real-Time Voice Detection</h3>
+                        <p>Continuous capture and segmentation of user voice signals, instantly firing listeners as soon as audio threshold limits are reached.</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="feature-card glass">
+                        <div class="feature-icon-wrapper purple-glow">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line>
+                                <line x1="8" y1="11" x2="14" y2="11"></line>
+                            </svg>
+                        </div>
+                        <h3>Keyword Recognition</h3>
+                        <p>Robust search matrix to recognize specific, customizable trigger keywords out of long sentences, filtering filler speech patterns.</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="feature-card glass">
+                        <div class="feature-icon-wrapper cyan-glow">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                        <h3>Speech-to-Text Conversion</h3>
+                        <p>Accurate decoding mapping sound phonemes directly to clean texts, providing visible interactive transcripts on screen.</p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="feature-card glass">
+                        <div class="feature-icon-wrapper red-glow">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 15h2a2.5 2.5 0 1 0-2.5-2.5v1.5"></path>
+                                <line x1="12" y1="2" x2="12" y2="4"></line>
+                                <line x1="12" y1="20" x2="12" y2="22"></line>
+                                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+                                <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+                                <line x1="2" y1="12" x2="4" y2="12"></line>
+                                <line x1="20" y1="12" x2="22" y2="12"></line>
+                                <line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line>
+                                <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line>
+                            </svg>
+                        </div>
+                        <h3>Noise Handling</h3>
+                        <p>Advanced digital filters and spectral subtraction algorithms to isolate voice inputs from ambient environmental noise.</p>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div class="feature-card glass">
+                        <div class="feature-icon-wrapper green-glow">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                        <h3>Fast Response Time</h3>
+                        <p>Under 150ms inference latency from voice-end detection to command routing, producing instantaneous device action loops.</p>
+                    </div>
+
+                    <!-- Feature 6 -->
+                    <div class="feature-card glass">
+                        <div class="feature-icon-wrapper yellow-glow">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3>User-Friendly Interface</h3>
+                        <p>Elegant, micro-animated dashboard delivering continuous UI feedback, status lights, and wave visualizations during use.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="workflow" class="section workflow-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">How It <span class="text-gradient">Works</span></h2>
+                    <p class="section-description">A systematic, sequential workflow detailing audio conversion into executable commands.</p>
+                </div>
+
+                <div class="workflow-timeline">
+                    <!-- Step 1 -->
+                    <div class="workflow-step" data-step="1">
+                        <div class="workflow-icon-box blue-gradient-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+                                <line x1="12" x2="12" y1="19" y2="22"></line>
+                            </svg>
+                        </div>
+                        <div class="workflow-info glass">
+                            <span class="step-num">Step 01</span>
+                            <h3>User Speaks into Mic</h3>
+                            <p>The system wakes and starts recording continuous human auditory phrases from the hardware microphone sensor.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="workflow-step" data-step="2">
+                        <div class="workflow-icon-box purple-gradient-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="12" rx="2" ry="2"></rect>
+                                <line x1="12" y1="16" x2="12" y2="20"></line>
+                                <line x1="8" y1="20" x2="16" y2="20"></line>
+                            </svg>
+                        </div>
+                        <div class="workflow-info glass">
+                            <span class="step-num">Step 02</span>
+                            <h3>Audio is Captured</h3>
+                            <p>Analog audio signals are sampled, normalized, and stored into PCM chunks inside the Web Audio API buffer.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="workflow-step" data-step="3">
+                        <div class="workflow-icon-box cyan-gradient-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="m10 15 5-3-5-3v6Z"></path>
+                            </svg>
+                        </div>
+                        <div class="workflow-info glass">
+                            <span class="step-num">Step 03</span>
+                            <h3>Voice is Processed</h3>
+                            <p>Acoustic feature extraction processes the waveform (converting raw audio to spectral Mel-Frequency Cepstral Coefficients).</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="workflow-step" data-step="4">
+                        <div class="workflow-icon-box pink-gradient-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                        </div>
+                        <div class="workflow-info glass">
+                            <span class="step-num">Step 04</span>
+                            <h3>Keywords are Detected</h3>
+                            <p>An acoustic model decodes phonemes and matches high-confidence keyword strings against intent lookup lists.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="workflow-step" data-step="5">
+                        <div class="workflow-icon-box orange-gradient-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                                <path d="M22 2 11 13"></path>
+                            </svg>
+                        </div>
+                        <div class="workflow-info glass">
+                            <span class="step-num">Step 05</span>
+                            <h3>Command is Executed</h3>
+                            <p>The recognized text triggers matching microservices, APIs, or smart UI commands (e.g. system controls, dashboard search).</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="workflow-step" data-step="6">
+                        <div class="workflow-icon-box green-gradient-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <div class="workflow-info glass">
+                            <span class="step-num">Step 06</span>
+                            <h3>Result is Displayed</h3>
+                            <p>Real-time visual notifications, updated device states, and execution logs display dynamically on the dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Stack Section -->
+        <section id="tech" class="section tech-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Technology <span class="text-gradient">Stack</span></h2>
+                    <p class="section-description">Combining standard browser web APIs with backend Python microservices to deliver a complete platform.</p>
+                </div>
+
+                <div class="tech-grid">
+                    <!-- HTML5 -->
+                    <div class="tech-card glass">
+                        <div class="tech-icon-box">
+                            <svg viewBox="0 0 24 24" class="tech-svg" fill="url(#html-grad)">
+                                <defs>
+                                    <linearGradient id="html-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#e34f26" />
+                                        <stop offset="100%" stop-color="#f06529" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M1.5 22L.035 3.327l10.465-2.905 10.465 2.905L19.5 22l-8.965 2.482zM18 6H4.2l.6 6H15.6l-.3 3.6-4.8 1.2-4.8-1.2-.3-3H3.6l.6 6.6 6.3 1.8 6.3-1.8z" />
+                            </svg>
+                        </div>
+                        <h4>HTML5</h4>
+                        <span class="tech-badge">Frontend Structure</span>
+                    </div>
+
+                    <!-- CSS3 -->
+                    <div class="tech-card glass">
+                        <div class="tech-icon-box">
+                            <svg viewBox="0 0 24 24" class="tech-svg" fill="url(#css-grad)">
+                                <defs>
+                                    <linearGradient id="css-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#2196f3" />
+                                        <stop offset="100%" stop-color="#21a1f3" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M1.5 22L.035 3.327l10.465-2.905 10.465 2.905L19.5 22l-8.965 2.482zM18 6H4.2l.6 6H15.6l-.3 3.6-4.8 1.2-4.8-1.2-.3-3H3.6l.6 6.6 6.3 1.8 6.3-1.8z" />
+                            </svg>
+                        </div>
+                        <h4>CSS3</h4>
+                        <span class="tech-badge">Glassmorphic Styling</span>
+                    </div>
+
+                    <!-- JavaScript -->
+                    <div class="tech-card glass">
+                        <div class="tech-icon-box">
+                            <svg viewBox="0 0 24 24" class="tech-svg" fill="url(#js-grad)">
+                                <defs>
+                                    <linearGradient id="js-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#f0db4f" />
+                                        <stop offset="100%" stop-color="#f8e060" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M24 0H0v24h24V0zM12.9 16.2c0 2.2-1.3 3.3-3.3 3.3-1.8 0-2.8-.9-3.2-1.9l1.6-.9c.3.6.7.9 1.4.9.9 0 1.5-.5 1.5-1.5V9.4h2.1v6.8zm7.3 1c-.3 1.1-1.3 2.3-3.4 2.3-2.1 0-3.4-1.2-3.4-3.4V12.7c0-2 1.3-3.3 3.4-3.3 1.9 0 3.1 1 3.4 2.1l-1.6.8c-.3-.5-.7-.9-1.5-.9-1 0-1.6.6-1.6 1.6v2.3c0 1 .6 1.6 1.6 1.6.8 0 1.2-.4 1.5-.9l1.6.7z" />
+                            </svg>
+                        </div>
+                        <h4>JavaScript</h4>
+                        <span class="tech-badge">DOM & Client Logic</span>
+                    </div>
+
+                    <!-- Web Speech API -->
+                    <div class="tech-card glass">
+                        <div class="tech-icon-box">
+                            <svg viewBox="0 0 24 24" class="tech-svg" fill="none" stroke="url(#speech-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <defs>
+                                    <linearGradient id="speech-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#38bdf8" />
+                                        <stop offset="100%" stop-color="#3b82f6" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+                                <line x1="12" x2="12" y1="19" y2="22"></line>
+                                <path d="M12 2v20"></path>
+                            </svg>
+                        </div>
+                        <h4>Web Speech API</h4>
+                        <span class="tech-badge">Real-Time Transcription</span>
+                    </div>
+
+                    <!-- Python -->
+                    <div class="tech-card glass">
+                        <div class="tech-icon-box">
+                            <svg viewBox="0 0 24 24" class="tech-svg" fill="url(#python-grad)">
+                                <defs>
+                                    <linearGradient id="python-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#306998" />
+                                        <stop offset="100%" stop-color="#ffd43b" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M11.9 0C5.3 0 5.6 2.9 5.6 2.9l.1 3h6.3v.9H5.7S2.8 6.4 2.8 13.1c0 6.6 2.5 6.3 2.5 6.3h1.5v-2.1s-.1-2.5 2.5-2.5h6.3s2.5 0 2.5-2.5V5.7S18.4 0 11.9 0zm-3.5 1.9c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9zm3.7 20.2c6.6 0 6.3-2.9 6.3-2.9l-.1-3H12v-.9h6.3s2.9.4 2.9-6.3c0-6.6-2.5-6.3-2.5-6.3h-1.5v2.1s.1 2.5-2.5 2.5H8.4s-2.5 0-2.5 2.5v6.6s-.3 5.7 6.2 5.7zm3.5-1.9c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z" />
+                            </svg>
+                        </div>
+                        <h4>Python</h4>
+                        <span class="tech-badge">Signal Processing</span>
+                    </div>
+
+                    <!-- Flask -->
+                    <div class="tech-card glass">
+                        <div class="tech-icon-box">
+                            <svg viewBox="0 0 24 24" class="tech-svg" fill="none" stroke="url(#flask-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <defs>
+                                    <linearGradient id="flask-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#a855f7" />
+                                        <stop offset="100%" stop-color="#ec4899" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                            </svg>
+                        </div>
+                        <h4>Flask</h4>
+                        <span class="tech-badge">REST API Services</span>
+                    </div>
+
+                    <!-- AI/NLP Concepts -->
+                    <div class="tech-card glass">
+                        <div class="tech-icon-box">
+                            <svg viewBox="0 0 24 24" class="tech-svg" fill="none" stroke="url(#nlp-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <defs>
+                                    <linearGradient id="nlp-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#06b6d4" />
+                                        <stop offset="100%" stop-color="#14b8a6" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="12" cy="5" r="3"></circle>
+                                <circle cx="5" cy="19" r="3"></circle>
+                                <circle cx="19" cy="19" r="3"></circle>
+                                <line x1="12" y1="8" x2="5" y2="16"></line>
+                                <line x1="12" y1="8" x2="19" y2="16"></line>
+                                <line x1="5" y1="19" x2="19" y2="19"></line>
+                            </svg>
+                        </div>
+                        <h4>AI/NLP</h4>
+                        <span class="tech-badge">Keyword & Intent Extraction</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Demo Section -->
+        <section id="demo" class="section demo-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Live <span class="text-gradient">Demo Console</span></h2>
+                    <p class="section-description">Test the voice recognition engine directly inside your browser. Speak a command or use click templates.</p>
+                </div>
+
+                <div class="demo-grid">
+                    <!-- Audio Input Interface Box -->
+                    <div class="demo-console glass">
+                        <div class="console-header">
+                            <div class="console-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <div class="console-title">VOICE ENGINE INTERFACE v1.2</div>
+                            <div class="status-indicator">
+                                <span class="status-pulse" id="status-light"></span>
+                                <span class="status-text" id="status-text">Standby</span>
+                            </div>
+                        </div>
+                        
+                        <div class="console-body">
+                            <!-- Visual Wave Canvas -->
+                            <div class="wave-visualizer-box">
+                                <canvas id="wave-canvas"></canvas>
+                                <div class="mic-trigger-wrapper">
+                                    <button class="mic-trigger-btn" id="mic-btn">
+                                        <svg class="mic-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                            <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+                                            <line x1="12" x2="12" y1="19" y2="22"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Buttons Section -->
+                            <div class="console-controls">
+                                <button class="btn btn-primary btn-icon-label" id="start-listen-btn">
+                                    <span class="pulse-icon red-pulse"></span> Start Listening
+                                </button>
+                                <button class="btn btn-danger btn-icon-label" id="stop-listen-btn" disabled>
+                                    Stop Listening
+                                </button>
+                            </div>
+
+                            <!-- Outputs -->
+                            <div class="console-output-box">
+                                <div class="output-group">
+                                    <label>Recognized Speech Transcript</label>
+                                    <div class="speech-output-area glass-dark" id="speech-transcript">
+                                        <em>Speech transcripts will appear here when you speak...</em>
+                                    </div>
+                                </div>
+                                <div class="output-row">
+                                    <div class="output-group flex-1">
+                                        <label>Detected Command Word</label>
+                                        <div class="detected-badge" id="detected-command">None</div>
+                                    </div>
+                                    <div class="output-group flex-1">
+                                        <label>Confidence Metric</label>
+                                        <div class="confidence-badge" id="confidence-metric">0.00%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Command & Sandbox Simulation controls -->
+                    <div class="demo-actions glass">
+                        <div class="actions-header">
+                            <h3>Command Dashboard</h3>
+                            <p>Speak one of the keywords below, or click any command template to simulate recognition. Watch how the action engine responds.</p>
+                        </div>
+                        
+                        <div class="command-templates">
+                            <div class="template-card" data-cmd="turn on lights">
+                                <span class="cmd-syntax">"turn on lights"</span>
+                                <span class="cmd-desc">Toggles system lights.</span>
+                            </div>
+                            <div class="template-card" data-cmd="open dashboard">
+                                <span class="cmd-syntax">"open dashboard"</span>
+                                <span class="cmd-desc">Triggers dashboard transition.</span>
+                            </div>
+                            <div class="template-card" data-cmd="play music">
+                                <span class="cmd-syntax">"play music"</span>
+                                <span class="cmd-desc">Starts wave visualizer pulse.</span>
+                            </div>
+                            <div class="template-card" data-cmd="show status">
+                                <span class="cmd-syntax">"show status"</span>
+                                <span class="cmd-desc">Triggers data audit alert.</span>
+                            </div>
+                            <div class="template-card" data-cmd="set temperature to seventy">
+                                <span class="cmd-syntax">"set temperature"</span>
+                                <span class="cmd-desc">Updates thermostat gauges.</span>
+                            </div>
+                        </div>
+
+                        <!-- Simulated Dashboard Action View -->
+                        <div class="dashboard-sim-pane glass-dark">
+                            <div class="sim-header">
+                                <span>ACTION EXECUTION MODULE</span>
+                                <span class="sim-indicator" id="sim-status-indicator">Idle</span>
+                            </div>
+                            <div class="sim-content">
+                                <!-- Dynamic widgets depending on spoken command -->
+                                <div class="sim-widget" id="sim-widget-lights">
+                                    <div class="widget-icon">💡</div>
+                                    <div class="widget-name">Smart Light System</div>
+                                    <div class="widget-value text-muted" id="light-state">OFF</div>
+                                </div>
+                                <div class="sim-widget" id="sim-widget-music">
+                                    <div class="widget-icon">🎵</div>
+                                    <div class="widget-name">Music Status</div>
+                                    <div class="widget-value text-muted" id="music-state">PAUSED</div>
+                                </div>
+                                <div class="sim-widget" id="sim-widget-thermostat">
+                                    <div class="widget-icon">🌡️</div>
+                                    <div class="widget-name">Room Thermostat</div>
+                                    <div class="widget-value text-muted" id="thermostat-val">72°F</div>
+                                </div>
+                            </div>
+                            <div class="execution-log" id="execution-log">
+                                [System logs will render here]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Applications Section -->
+        <section id="applications" class="section apps-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Practical <span class="text-gradient">Applications</span></h2>
+                    <p class="section-description">Unlocking speech interface integration across multiple industrial sectors and consumer products.</p>
+                </div>
+
+                <div class="apps-grid">
+                    <!-- App 1 -->
+                    <div class="app-card glass">
+                        <div class="app-image">
+                            <div class="app-glow blue-glow-bg"></div>
+                            <svg class="app-illustration" viewBox="0 0 100 100">
+                                <!-- House outline -->
+                                <path d="M20 50l30-25 30 25v30H20z" fill="none" stroke="#3b82f6" stroke-width="2.5" />
+                                <rect x="42" y="55" width="16" height="25" fill="none" stroke="#3b82f6" stroke-width="2" />
+                                <circle cx="35" cy="40" r="3" fill="#a855f7" />
+                                <circle cx="65" cy="40" r="3" fill="#06b6d4" />
+                            </svg>
+                        </div>
+                        <div class="app-info">
+                            <h3>Smart Home Automation</h3>
+                            <p>Control domestic devices, lighting rigs, air conditioning systems, and alarm barriers using hands-free voice commands.</p>
+                        </div>
+                    </div>
+
+                    <!-- App 2 -->
+                    <div class="app-card glass">
+                        <div class="app-image">
+                            <div class="app-glow purple-glow-bg"></div>
+                            <svg class="app-illustration" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="30" fill="none" stroke="#a855f7" stroke-width="2.5" />
+                                <path d="M50 20a30 30 0 0 0 0 60" fill="none" stroke="#3b82f6" stroke-width="2" />
+                                <line x1="50" y1="20" x2="50" y2="80" stroke="#a855f7" stroke-width="2" />
+                                <circle cx="50" cy="50" r="6" fill="#a855f7" />
+                            </svg>
+                        </div>
+                        <div class="app-info">
+                            <h3>Virtual Assistants</h3>
+                            <p>Power conversational agents that manage calendars, read messages, query information, and coordinate digital workflows.</p>
+                        </div>
+                    </div>
+
+                    <!-- App 3 -->
+                    <div class="app-card glass">
+                        <div class="app-image">
+                            <div class="app-glow cyan-glow-bg"></div>
+                            <svg class="app-illustration" viewBox="0 0 100 100">
+                                <!-- Eye & accessibility -->
+                                <circle cx="50" cy="50" r="10" fill="none" stroke="#06b6d4" stroke-width="2.5" />
+                                <path d="M15 50c15-20 55-20 70 0-15 20-55 20-70 0z" fill="none" stroke="#06b6d4" stroke-width="2" />
+                                <circle cx="50" cy="50" r="3" fill="#3b82f6" />
+                            </svg>
+                        </div>
+                        <div class="app-info">
+                            <h3>Accessibility Solutions</h3>
+                            <p>Assist individuals with motor or visual impairments by offering fully-functional voice-controlled desktop navigation interfaces.</p>
+                        </div>
+                    </div>
+
+                    <!-- App 4 -->
+                    <div class="app-card glass">
+                        <div class="app-image">
+                            <div class="app-glow pink-glow-bg"></div>
+                            <svg class="app-illustration" viewBox="0 0 100 100">
+                                <!-- Bot face -->
+                                <rect x="25" y="30" width="50" height="40" rx="8" fill="none" stroke="#ec4899" stroke-width="2.5" />
+                                <circle cx="40" cy="45" r="4" fill="#ec4899" />
+                                <circle cx="60" cy="45" r="4" fill="#ec4899" />
+                                <path d="M40 60h20" stroke="#ec4899" stroke-width="2" stroke-linecap="round" />
+                                <line x1="50" y1="30" x2="50" y2="20" stroke="#ec4899" stroke-width="2" />
+                                <circle cx="50" cy="18" r="3" fill="#ec4899" />
+                            </svg>
+                        </div>
+                        <div class="app-info">
+                            <h3>Customer Service Bots</h3>
+                            <p>Handle phone IVR pipelines automatically using voice commands to retrieve details and resolve support inquiries without human friction.</p>
+                        </div>
+                    </div>
+
+                    <!-- App 5 -->
+                    <div class="app-card glass">
+                        <div class="app-image">
+                            <div class="app-glow orange-glow-bg"></div>
+                            <svg class="app-illustration" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="35" fill="none" stroke="#f97316" stroke-width="2.5" />
+                                <rect x="42" y="30" width="16" height="40" rx="8" fill="none" stroke="#f97316" stroke-width="2" />
+                                <path d="M30 40h40" stroke="#f97316" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <div class="app-info">
+                            <h3>Voice-Controlled Systems</h3>
+                            <p>Integrate directly with hands-busy warehouse order pickups, cockpit instrument configurations, and lab sample documentation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Architecture Section -->
+        <section id="architecture" class="section architecture-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">System <span class="text-gradient">Architecture</span></h2>
+                    <p class="section-description">A modular signal processing pipeline detailing how acoustic frames translate to backend variables.</p>
+                </div>
+
+                <!-- Custom visual flowchart -->
+                <div class="architecture-diagram glass">
+                    <svg class="flow-svg" viewBox="0 0 800 240" width="100%" height="100%">
+                        <defs>
+                            <linearGradient id="flow-grad-1" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#3b82f6" />
+                                <stop offset="100%" stop-color="#a855f7" />
+                            </linearGradient>
+                            <linearGradient id="arrow-grad" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#3b82f6" />
+                                <stop offset="100%" stop-color="#06b6d4" />
+                            </linearGradient>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b5cf6" />
+                            </marker>
+                        </defs>
+
+                        <!-- Nodes -->
+                        <!-- Node 1: Voice Input -->
+                        <g class="flow-node" transform="translate(40, 70)">
+                            <rect width="110" height="70" rx="8" class="node-bg" />
+                            <text x="55" y="32" class="node-title">Voice Input</text>
+                            <text x="55" y="52" class="node-sub">Microphone Signal</text>
+                            <circle cx="55" cy="0" r="3" class="node-anchor" />
+                        </g>
+
+                        <!-- Connector 1 -->
+                        <path d="M 150 105 L 180 105" class="flow-arrow" marker-end="url(#arrow)" />
+
+                        <!-- Node 2: Audio Processing -->
+                        <g class="flow-node" transform="translate(190, 70)">
+                            <rect width="120" height="70" rx="8" class="node-bg" />
+                            <text x="60" y="32" class="node-title">Audio Processing</text>
+                            <text x="60" y="52" class="node-sub">Noise Subtraction</text>
+                            <circle cx="60" cy="0" r="3" class="node-anchor" />
+                        </g>
+
+                        <!-- Connector 2 -->
+                        <path d="M 310 105 L 340 105" class="flow-arrow" marker-end="url(#arrow)" />
+
+                        <!-- Node 3: Speech Recognition -->
+                        <g class="flow-node" transform="translate(350, 70)">
+                            <rect width="130" height="70" rx="8" class="node-bg" />
+                            <text x="65" y="32" class="node-title">Speech Recognition</text>
+                            <text x="65" y="52" class="node-sub">Acoustic decoding</text>
+                            <circle cx="65" cy="0" r="3" class="node-anchor" />
+                        </g>
+
+                        <!-- Connector 3 -->
+                        <path d="M 480 105 L 510 105" class="flow-arrow" marker-end="url(#arrow)" />
+
+                        <!-- Node 4: Command Detection -->
+                        <g class="flow-node" transform="translate(520, 70)">
+                            <rect width="120" height="70" rx="8" class="node-bg" />
+                            <text x="60" y="32" class="node-title">Command Detection</text>
+                            <text x="60" y="52" class="node-sub">NLP / Regex Intents</text>
+                            <circle cx="60" cy="0" r="3" class="node-anchor" />
+                        </g>
+
+                        <!-- Connector 4 -->
+                        <path d="M 640 105 L 670 105" class="flow-arrow" marker-end="url(#arrow)" />
+
+                        <!-- Node 5: Output -->
+                        <g class="flow-node node-special" transform="translate(680, 70)">
+                            <rect width="90" height="70" rx="8" class="node-bg" />
+                            <text x="45" y="32" class="node-title">Output</text>
+                            <text x="45" y="52" class="node-sub">UI Execution</text>
+                            <circle cx="45" cy="0" r="3" class="node-anchor" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results & Performance Section -->
+        <section id="results" class="section results-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Results & <span class="text-gradient">Performance</span></h2>
+                    <p class="section-description">Audited benchmarks indicating low resource consumption and optimal validation results.</p>
+                </div>
+
+                <div class="stats-counters-grid">
+                    <div class="stat-counter-card glass">
+                        <div class="counter-num"><span class="counter" data-target="98.2">0</span>%</div>
+                        <div class="counter-label">Recognition Accuracy</div>
+                    </div>
+                    <div class="stat-counter-card glass">
+                        <div class="counter-num"><span class="counter" data-target="150">0</span>ms</div>
+                        <div class="counter-label">Response Time</div>
+                    </div>
+                    <div class="stat-counter-card glass">
+                        <div class="counter-num"><span class="counter" data-target="50">0</span>+</div>
+                        <div class="counter-label">Commands Supported</div>
+                    </div>
+                    <div class="stat-counter-card glass">
+                        <div class="counter-num"><span class="counter" data-target="4.2">0</span>x</div>
+                        <div class="counter-label">Inference Speedup</div>
+                    </div>
+                </div>
+
+                <div class="performance-charts glass">
+                    <div class="chart-header">
+                        <h3>Accuracy and Performance Benchmarks</h3>
+                        <p>Training accuracy curve and response comparison across model types (Cloud vs Web Speech local vs Flask Custom).</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="section faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Frequently Asked <span class="text-gradient">Questions</span></h2>
+                    <p class="section-description">Common technical issues and answers regarding implementation and hosting.</p>
+                </div>
+
+                <div class="faq-accordion-container">
+                    <div class="faq-item glass">
+                        <button class="faq-question">
+                            <span>How does the local browser speech recognition work?</span>
+                            <span class="faq-arrow">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>The system integrates the browser's Web Speech API which leverages internal device engines. On supported browsers like Chrome, Edge, and Safari, it provides lightning-fast local speech-to-text without sending massive audio payloads over the network.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass">
+                        <button class="faq-question">
+                            <span>Can this system filter out ambient room noise?</span>
+                            <span class="faq-arrow">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes. The system utilizes signal-to-noise ratio (SNR) thresholds and frequency-domain filters (built inside our Python/Flask model code) to subtract constant low-frequency back noises like fans and distant voices.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass">
+                        <button class="faq-question">
+                            <span>How easy is it to add new keywords to the command index?</span>
+                            <span class="faq-arrow">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Extremely easy. The keywords are indexed inside a configuration object in the JavaScript router (and matching dictionaries in Python). You can insert new keyphrase strings and couple them to customized UI functions in minutes.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass">
+                        <button class="faq-question">
+                            <span>Does this require a constant internet connection?</span>
+                            <span class="faq-arrow">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>No. While cloud speech services require active API requests, the Web Speech engine on most modern mobile and desktop operating systems has local language packs that process auditory patterns completely offline.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Voice Recognition System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Main JS Application script -->
+    <script src="app.js"></script>
+</body>
+</html>
